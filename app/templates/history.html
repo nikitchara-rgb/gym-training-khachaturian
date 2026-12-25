@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-4">История тренировок</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-striped align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Статус</th>
+          <th>Веса</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in records %}
+          <tr>
+            <td>{{ row.log_date }}</td>
+            <td>
+              {% if row.status == 'done' %}
+                <span class="badge text-bg-success">пришёл</span>
+              {% else %}
+                <span class="badge text-bg-danger">пропустил</span>
+              {% endif %}
+            </td>
+            <td>{{ row.weight_text }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="3" class="text-body-secondary">Записей пока нет — отметь цель на главной.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

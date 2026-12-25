@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-4 text-center">Выбор набора тренировок</h1>
+{% if error %}
+  <div class="alert alert-danger text-center">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/setup">
+  <div class="row g-4">
+    {% for key, split in splits.items() %}
+      <div class="col-lg-6 col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="split_key" id="{{ key }}" value="{{ key }}"
+                     {% if current_split == key %}checked{% endif %}>
+              <label class="form-check-label h5" for="{{ key }}">{{ split.title }}</label>
+            </div>
+            <ul class="list-unstyled mt-3 mb-0 small text-body-secondary">
+              {% for day in split.days %}
+                {% if split.days|length > 1 %}
+                  <li class="mb-1 text-body"><strong>{{ day.title }}</strong></li>
+                {% endif %}
+                {% for ex in day.exercises %}
+                  <li>{{ ex.name }}</li>
+                {% endfor %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4">
+    <button class="btn btn-primary px-4" type="submit">Сохранить выбор</button>
+  </div>
+</form>
+{% endblock %}

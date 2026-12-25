@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-4 text-center">Упражнения</h1>
+
+{% for group in groups %}
+  <h2 class="h5 border-bottom pb-2 mb-3">{{ group.title }}</h2>
+  <div class="row g-4">
+    {% for card in group.cards %}
+      <div class="col-lg-4 col-md-6">
+        <div class="card h-100 shadow-sm">
+          {% if card.image_url %}
+            <img class="ex-photo" src="{{ card.image_url }}" alt="{{ card.name }}" loading="lazy">
+          {% endif %}
+          <div class="card-body">
+            <h3 class="h6 mb-1">{{ card.name }}</h3>
+            <p class="small mb-1">{{ card.description }}</p>
+            {% if card.info %}
+              <p class="small text-body-secondary mb-0">{{ card.info }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endfor %}
+{% endblock %}

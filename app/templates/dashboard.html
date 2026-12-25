@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-header">Профиль</div>
+      <div class="card-body">
+        <p class="mb-1">Пол: <strong>{{ sex_label }}</strong></p>
+        <p class="mb-1">Рост: <strong>{{ profile.height_cm }}</strong> см</p>
+        <p class="mb-1">Вес: <strong>{{ profile.weight_kg }}</strong> кг</p>
+        <p class="mb-3">
+          Базовый вес P:
+          <strong>{% if p_value %}{{ '%.1f'|format(p_value) }}{% else %}—{% endif %}</strong> кг
+        </p>
+        <a class="btn btn-sm btn-outline-secondary" href="/profile">Изменить профиль</a>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header">Текущий сплит</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>{{ split.title }}</strong></p>
+        <p class="mb-3 text-body-secondary">{{ day_title }}</p>
+        <a class="btn btn-sm btn-outline-secondary" href="/setup">Сменить сплит</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Блокнот: цель {{ goal_index }}{% if goal_weight %} — {{ goal_weight }} кг{% endif %}</span>
+        <span class="badge text-bg-secondary">целей достигнуто: {{ done_count }}</span>
+      </div>
+      <div class="card-body p-0">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Упражнение</th>
+              <th class="text-end">Рабочий вес, кг</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ex in exercises %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    {% if ex.image_url %}
+                      <img class="ex-thumb" src="{{ ex.image_url }}" alt="">
+                    {% endif %}
+                    <span>{{ ex.name }}</span>
+                  </div>
+                </td>
+                <td class="text-end">{{ ex.weight_kg }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer">
+        <form method="post" action="/dashboard/complete">
+          <button class="btn btn-success w-100" type="submit">Отметить выполненным</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
